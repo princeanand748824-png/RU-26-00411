@@ -1,0 +1,72 @@
+/* Box model: include padding and border in element widths */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #eef2f7;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #222;
+}
+
+/* Card laid out with Flexbox */
+.card {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    max-width: 600px;
+    margin: 16px;
+    padding: 24px;
+    background-color: #fff;
+    border: 2px solid #1f4e79;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Hover effect */
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.photo {
+    width: 160px;
+    height: 160px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border: 4px solid #1f4e79;
+    border-radius: 50%;
+}
+
+h1 {
+    margin: 0 0 12px;
+    font-size: 1.6rem;
+    color: #1f4e79;
+}
+
+p {
+    margin: 6px 0;
+}
+
+/* Small screens: stack the photo above the details */
+@media (max-width: 500px) {
+    .card {
+        flex-direction: column;
+        text-align: center;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .photo {
+        width: 120px;
+        height: 120px;
+    }
+}
